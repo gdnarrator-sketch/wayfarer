@@ -1,0 +1,81 @@
+name: Look
+on:
+  push:
+    branches: [next]
+    paths: [".github/workflows/look.yml"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          mkdir src2 && cd src2 && 7z x -y ../source.zip >/dev/null
+          cargo test --release 2>&1 | tail -30
+          cargo build --release --bin wayfarer
+          cp target/release/wayfarer.exe ../wayfarer.exe
+      - shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Name M -Namespace U -MemberDefinition '[DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e); [DllImport("user32.dll")] public static extern bool SetProcessDPIAware(); [DllImport("user32.dll")] public static extern int GetSystemMetrics(int i); [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern IntPtr FindWindowW([MarshalAs(UnmanagedType.LPWStr)] string c, IntPtr n); [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int t, bool r); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
+          [void][U.M]::SetProcessDPIAware()
+          New-Item -ItemType Directory -Force shots, site | Out-Null
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { "$_" >> shots/log.txt }
+          Start-Sleep 3
+          $w = [U.M]::GetSystemMetrics(0); $h = [U.M]::GetSystemMetrics(1)
+          function Shot($n) { $p = New-Object Drawing.Bitmap $w, $h; [Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$PWD/shots/$n.png") }
+          function Point($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y; Start-Sleep -Milliseconds 120 }
+          function Click($x, $y) { Point $x $y; [U.M]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 40; [U.M]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 900 }
+          function Keys($k) { [Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds 900 }
+          function Mem($what) {
+            $s = "$what"
+            foreach ($n in "wayfarer", "msedgewebview2") {
+              $t = 0; $c = 0
+              foreach ($q in Get-CimInstance Win32_PerfRawData_PerfProc_Process | ? { $_.Name -like "$n*" }) { $t += $q.WorkingSetPrivate; $c++ }
+              $s += "   $n x$c {0:n0} MB" -f ($t / 1MB)
+            }
+            $s >> shots/log.txt
+          }
+          Set-Content site/page.html '<!doctype html><title>Test page one</title><link rel="icon" href="icon.png"><style>body{font:20px sans-serif;margin:40px;background:linear-gradient(#cfe8ff,#fff)}a{display:block;margin:14px 0}</style><h1>Test page one</h1><p id=g></p><p id=t></p><a href="two.html" target="_blank">Open page two in a tab</a><a href="file.zip" download>Download a file</a><a href="two.html">Go to page two</a><script src="https://www.google-analytics.com/analytics.js"></script><img src="https://ad.doubleclick.net/x.gif" onerror="t.textContent=`tracker image: stopped`" onload="t.textContent=`tracker image: LOADED`"><script>g.textContent="GPC "+navigator.globalPrivacyControl;window.open("two.html?popup")</script>'
+          Set-Content site/two.html '<!doctype html><title>Page two</title><body style="font:20px sans-serif;margin:40px;background:#fff3e0"><h1>Page two</h1><p>Second page. <script>document.write("opener "+!!window.opener)</script></p>'
+          $b = New-Object Drawing.Bitmap 64, 64; [Drawing.Graphics]::FromImage($b).Clear([Drawing.Color]::Tomato); $b.Save("$PWD/site/icon.png")
+          [IO.File]::WriteAllBytes("$PWD/site/file.zip", (New-Object byte[] 3000000))
+          $srv = Start-Process python -ArgumentList "-m", "http.server", "8000", "--bind", "127.0.0.1", "-d", "site" -PassThru -WindowStyle Hidden
+          $env:WAYFARER_TRACE = "1"
+          $p = Start-Process ./wayfarer.exe "http://127.0.0.1:8000/page.html" -PassThru
+          Start-Sleep 3
+          $hw = [U.M]::FindWindowW("WayfarerWindow", [IntPtr]::Zero); [void][U.M]::MoveWindow($hw, 100, 60, 1256, 828, $true); [void][U.M]::SetForegroundWindow($hw)
+          Start-Sleep 9; Shot "01-page-and-shell-question"; Mem "one page"
+          Keys "{ESC}"; Shot "02-page"
+          $x0 = 108; $y0 = 60
+          Click ($x0 + 1206) ($y0 + 26); Shot "03-menu"; Keys "{ESC}"
+          Click ($x0 + 310) ($y0 + 26); Shot "04-report"; Keys "{ESC}"
+          # links in the page
+          Click ($x0 + 130) ($y0 + 247); Start-Sleep 3; Shot "05-new-tab"
+          Keys "^+{TAB}"; Click ($x0 + 110) ($y0 + 325); Start-Sleep 3; Shot "06-download"; Keys "{ESC}"
+          Click ($x0 + 600) ($y0 + 600)
+          Keys "^t"; Shot "07-start"
+          Keys "wikipedia.org{ENTER}"; Start-Sleep 9; Shot "08-wikipedia"; Mem "three pages"
+          Keys "^f"; Start-Sleep 1; Keys "free"; Shot "09-find"; Keys "{ESC}"
+          Keys "^+a"; Start-Sleep 1; Shot "10-overview"; Keys "{ESC}"
+          Keys "^l"; Keys "wik"; Shot "11-suggest"; Keys "{ESC}"; Keys "{ESC}"
+          Keys "^b"; Shot "12-sidebar"; Keys "^b"
+          Keys "^h"; Shot "13-history"
+          Keys "^,"; Shot "14-settings"
+          Keys "^t"; Keys "no-such-site-here.example{ENTER}"; Start-Sleep 6; Shot "15-failed"
+          Keys "^+n"; Start-Sleep 5; Shot "16-private"; Keys "example.com{ENTER}"; Start-Sleep 6; Shot "17-private-page"; Keys "%{F4}"; Start-Sleep 2
+          Keys "^1"; Start-Sleep 2; Click ($x0 + 600) ($y0 + 600); Keys "{F11}"; Start-Sleep 2; Shot "18-full"; Keys "{F11}"; Start-Sleep 1; Shot "19-back"
+          Start-Sleep 5; Mem "end"
+          "alive $(-not $p.HasExited)" >> shots/log.txt
+          [void]$p.CloseMainWindow(); Start-Sleep 5; "closed $($p.HasExited)" >> shots/log.txt
+          Copy-Item "$env:LOCALAPPDATA/Wayfarer/*.json", "$env:LOCALAPPDATA/Wayfarer/*.log" shots -ErrorAction SilentlyContinue
+          Get-ChildItem "$env:LOCALAPPDATA/Wayfarer/icons" | Out-String >> shots/log.txt
+          Get-ChildItem "$env:USERPROFILE/Downloads" | Out-String >> shots/log.txt
+      - shell: bash
+        if: always()
+        run: |
+          mkdir -p /tmp/p shots && cp shots/* /tmp/p/ && cd /tmp/p && git init -q -b pictures && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm pictures
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pictures
