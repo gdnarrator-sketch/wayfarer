@@ -1,0 +1,18 @@
+# Builds and tests every change on real Windows.
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: cargo build --release --bin wayfarer
+      - uses: actions/upload-artifact@v4
+        with: { name: wayfarer, path: target/release/wayfarer.exe }

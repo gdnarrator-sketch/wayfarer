@@ -1,0 +1,32 @@
+name: Something is wrong
+description: A bug, a crash, or something that feels slow
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: I clicked the clock and...
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your system
+      options: [Windows 11, Windows 10]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Wayfarer version
+      description: Settings > About
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: startup.log
+      description: From %LOCALAPPDATA%\Wayfarer
+      render: text
