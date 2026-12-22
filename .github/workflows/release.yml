@@ -1,0 +1,28 @@
+# Builds, tests and publishes a release. Raise the version in Cargo.toml, then press Run workflow.
+name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: cargo build --release --bin wayfarer
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory Wayfarer | Out-Null
+          Copy-Item target/release/wayfarer.exe, LICENSE, THIRD-PARTY.md Wayfarer
+          New-Item -ItemType Directory Wayfarer/licences | Out-Null
+          Copy-Item assets/*.txt Wayfarer/licences
+          (Get-Content Wayfarer/THIRD-PARTY.md) -replace 'assets/', 'licences/' | Set-Content Wayfarer/THIRD-PARTY.md
+          Compress-Archive Wayfarer wayfarer-windows.zip
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          sed -n "/^## $v\$/,/^## /p" CHANGELOG.md | sed '1d;/^## /d' > notes.md
+          gh release create "v$v" wayfarer-windows.zip --target "$GITHUB_SHA" --title "Wayfarer $v" --notes-file notes.md
