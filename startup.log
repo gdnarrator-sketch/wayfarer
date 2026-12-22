@@ -1,0 +1,433 @@
+2026-12-22 08:53:09 engine
+2026-12-22 08:53:11 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:53:21 made 1 true 
+2026-12-22 08:53:22 event 1
+2026-12-22 08:53:22 load 1 true
+2026-12-22 08:53:22 extensions []
+2026-12-22 08:53:22 extension: Extension added
+2026-12-22 08:53:22 front 0x7020c WayfarerWindow visible true ours true focus 0x1022e Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:22 extensions ["Green Border"]
+2026-12-22 08:53:22 event 1
+2026-12-22 08:53:22 event 1
+2026-12-22 08:53:22 tab 1: http://127.0.0.1:8000/page.html
+2026-12-22 08:53:22 event 1
+2026-12-22 08:53:22 tab 1: Test page one
+2026-12-22 08:53:22 blocked 1 google-analytics.com
+2026-12-22 08:53:22 blocked 1 doubleclick.net
+2026-12-22 08:53:22 load 1 false
+2026-12-22 08:53:22 icon 1 112 bytes
+2026-12-22 08:53:26 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:53:27 event 1
+2026-12-22 08:53:27 front 0x7020c WayfarerWindow visible true ours true focus 0x1022e Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:28 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:53:29 event 1
+2026-12-22 08:53:29 front 0x7020c WayfarerWindow visible true ours true focus 0x1022e Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:30 tab 1: http://127.0.0.1:8000/two.html
+2026-12-22 08:53:31 made 2 true 
+2026-12-22 08:53:31 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:53:31 event 2
+2026-12-22 08:53:31 front 0x7020c WayfarerWindow visible true ours true focus 0x10250 Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:31 front 0x7020c WayfarerWindow visible true ours true focus 0x10250 Chrome_WidgetWin_1 visible false
+2026-12-22 08:53:31 load 2 true
+2026-12-22 08:53:31 event 2
+2026-12-22 08:53:31 front 0x7020c WayfarerWindow visible true ours true focus 0x10250 Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:31 tab 2: http://127.0.0.1:8000/two.html
+2026-12-22 08:53:31 event 2
+2026-12-22 08:53:31 tab 2: Page two
+2026-12-22 08:53:31 load 2 false
+2026-12-22 08:53:34 key Prev
+2026-12-22 08:53:35 event 1
+2026-12-22 08:53:35 event 1
+2026-12-22 08:53:35 front 0x7020c WayfarerWindow visible true ours true focus 0x1022e Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:36 download C:\Users\runneradmin\Downloads\file.zip
+2026-12-22 08:53:36 event 3
+2026-12-22 08:53:36 event 3
+2026-12-22 08:53:36 event 3
+2026-12-22 08:53:42 key NewTab
+2026-12-22 08:53:42 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:53:43 made 4 true 
+2026-12-22 08:53:43 event 4
+2026-12-22 08:53:43 front 0x7020c WayfarerWindow visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:43 load 4 true
+2026-12-22 08:53:43 load 4 true
+2026-12-22 08:53:44 event 4
+2026-12-22 08:53:44 tab 4: https://www.wikipedia.org/
+2026-12-22 08:53:44 event 4
+2026-12-22 08:53:44 tab 4: Wikipedia
+2026-12-22 08:53:45 load 4 false
+2026-12-22 08:53:45 icon 4 434 bytes
+2026-12-22 08:53:53 front 0x6024a Chrome_WidgetWin_1 visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:53 front 0x6024a Chrome_WidgetWin_1 visible true ours true focus 0x6024a Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:56 event 4
+2026-12-22 08:53:56 front 0x6024a Chrome_WidgetWin_1 visible false ours true focus 0x6024a Chrome_WidgetWin_1 visible false
+2026-12-22 08:53:56 front 0x7020c WayfarerWindow visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:53:59 key Overview
+2026-12-22 08:53:59 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:54:01 event 4
+2026-12-22 08:54:01 front 0x7020c WayfarerWindow visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:03 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:54:05 event 4
+2026-12-22 08:54:05 front 0x7020c WayfarerWindow visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:06 key Field
+2026-12-22 08:54:06 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:54:09 event 4
+2026-12-22 08:54:09 front 0x7020c WayfarerWindow visible true ours true focus 0x60090 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:10 key Side
+2026-12-22 08:54:11 key Side
+2026-12-22 08:54:12 key History
+2026-12-22 08:54:12 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:54:15 made 7 true 
+2026-12-22 08:54:16 event 7
+2026-12-22 08:54:16 front 0x7020c WayfarerWindow visible true ours true focus 0xb0246 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:16 load 7 true
+2026-12-22 08:54:16 event 7
+2026-12-22 08:54:16 event 7
+2026-12-22 08:54:16 tab 7: https://no-such-site-here.example/
+2026-12-22 08:54:16 event 7
+2026-12-22 08:54:16 tab 7: no-such-site-here.example
+2026-12-22 08:54:16 tab 7: There’s no website at this address. Check it for typing mistakes, and check that you’re online.
+2026-12-22 08:54:16 load 7 false
+2026-12-22 08:54:16 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:22 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:23 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:24 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:25 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:26 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:27 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:28 made 8 true 
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x20268 WayfarerWindow visible true
+2026-12-22 08:54:29 event 8
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 load 8 true
+2026-12-22 08:54:29 extensions ["Green Border"]
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 event 8
+2026-12-22 08:54:29 tab 8: https://example.com/
+2026-12-22 08:54:29 event 8
+2026-12-22 08:54:29 tab 8: Example Domain
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 load 8 false
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:29 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:30 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:31 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:32 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:33 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:34 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 key CloseTab(0)
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours false focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:35 front 0x20268 WayfarerWindow visible true ours true focus 0x10278 Chrome_WidgetWin_1 visible true
+2026-12-22 08:54:36 front 0x7020c WayfarerWindow visible true ours true focus 0x7020c WayfarerWindow visible true

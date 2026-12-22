@@ -1,0 +1,22 @@
+one page   wayfarer x1 8 MB   msedgewebview2 x6 77 MB
+three pages   wayfarer x1 16 MB   msedgewebview2 x8 144 MB
+end   wayfarer x0 0 MB   msedgewebview2 x0 0 MB
+alive False
+closed True
+
+    Directory: C:\Users\runneradmin\AppData\Local\Wayfarer\icons
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          12/22/2026  8:53 AM            112 127.0.0.1.png
+-a---          12/22/2026  8:53 AM            434 wikipedia.org.png
+
+
+
+    Directory: C:\Users\runneradmin\Downloads
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          12/22/2026  8:53 AM        3000000 file.zip
+
+
