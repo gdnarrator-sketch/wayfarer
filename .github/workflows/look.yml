@@ -44,7 +44,18 @@ jobs:
           [IO.File]::WriteAllBytes("$PWD/site/file.zip", (New-Object byte[] 3000000))
           $srv = Start-Process python -ArgumentList "-m", "http.server", "8000", "--bind", "127.0.0.1", "-d", "site" -PassThru -WindowStyle Hidden
           $env:WAYFARER_TRACE = "1"
-          $p = Start-Process ./wayfarer.exe "http://127.0.0.1:8000/page.html" -PassThru
+          New-Item -ItemType Directory ext | Out-Null
+          Set-Content ext/manifest.json '{"manifest_version":3,"name":"Green Border","version":"1.0","content_scripts":[{"matches":["<all_urls>"],"css":["a.css"]}]}'
+          Set-Content ext/a.css 'html{outline:6px solid #2a5 !important;outline-offset:-6px}'
+          # who stops trackers: the engine turned off, on the lowest, the middle and the highest setting
+          foreach ($l in 9, 0, 1, 2) {
+            $env:WAYFARER_ENGINE_LEVEL = "$l"; $env:WAYFARER_HOME = "$PWD\home$l"; New-Item -ItemType Directory $env:WAYFARER_HOME | Out-Null
+            $p = Start-Process ./wayfarer.exe "http://127.0.0.1:8000/page.html" -PassThru; Start-Sleep 14
+            [void]$p.CloseMainWindow(); Start-Sleep 4
+            "engine level $l" >> shots/log.txt; Select-String "blocked" "home$l/startup.log" | % { $_.Line } >> shots/log.txt
+          }
+          Remove-Item Env:WAYFARER_ENGINE_LEVEL, Env:WAYFARER_HOME
+          $p = Start-Process ./wayfarer.exe "http://127.0.0.1:8000/page.html", "--extension=$PWD\ext" -PassThru
           Start-Sleep 3
           $hw = [U.M]::FindWindowW("WayfarerWindow", [IntPtr]::Zero); [void][U.M]::MoveWindow($hw, 100, 60, 1256, 828, $true); [void][U.M]::SetForegroundWindow($hw)
           Start-Sleep 9; Shot "01-page-and-shell-question"; Mem "one page"
@@ -53,8 +64,8 @@ jobs:
           Click ($x0 + 1206) ($y0 + 26); Shot "03-menu"; Keys "{ESC}"
           Click ($x0 + 310) ($y0 + 26); Shot "04-report"; Keys "{ESC}"
           # links in the page
-          Click ($x0 + 130) ($y0 + 247); Start-Sleep 3; Shot "05-new-tab"
-          Keys "^+{TAB}"; Click ($x0 + 110) ($y0 + 325); Start-Sleep 3; Shot "06-download"; Keys "{ESC}"
+          Click ($x0 + 130) ($y0 + 268); Start-Sleep 3; Shot "05-new-tab"
+          Keys "^+{TAB}"; Click ($x0 + 110) ($y0 + 306); Start-Sleep 3; Shot "06-download"; Keys "{ESC}"
           Click ($x0 + 600) ($y0 + 600)
           Keys "^t"; Shot "07-start"
           Keys "wikipedia.org{ENTER}"; Start-Sleep 9; Shot "08-wikipedia"; Mem "three pages"
