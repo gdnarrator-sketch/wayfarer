@@ -13,7 +13,11 @@
 <a href="../../issues/new/choose">Report a problem</a>
 </p>
 
-<!-- video -->
+
+
+https://github.com/user-attachments/assets/fd32fc20-b0b2-4dd5-b1b6-9705ea47375a
+
+
 
 A browser that keeps out of the way: an address field, your tabs, and the page.
 Its interface follows the quiet manner of Safari, with its own road over the hills instead of a compass.
