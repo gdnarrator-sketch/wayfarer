@@ -91,7 +91,7 @@ struct Rig {
 }
 impl Rig {
     fn new(w: f32, h: f32, k: f32, dark: bool, private: bool, style: Style) -> Rig {
-        let mut d = Data { faves: SITES.iter().map(|s| Fave { url: s.0.into(), name: s.1.into() }).collect(), style, asked_shell: true, ..Default::default() };
+        let mut d = Data { faves: SITES.iter().map(|s| Fave::new(s.0, s.1)).collect(), style, asked_shell: true, ..Default::default() };
         for (t, n) in [("doubleclick.net", 412), ("google-analytics.com", 288), ("facebook.net", 131), ("criteo.com", 64), ("hotjar.com", 22)] {
             d.days.entry(today()).or_default().who.insert(t.into(), n);
         }
@@ -191,6 +191,11 @@ fn scene(name: &str, k: f32) -> Pixmap {
                 g.i.mouse = (600., 400.);
                 g.i.wheel = if what == "settings2" { -620. } else { -2000. }
             }
+        }
+        "bring" => {
+            let b = |name, kind| wayfarer::bring::Source { name, kind, dir: Default::default() };
+            g.app.found = vec![(b("Chrome", wayfarer::bring::Kind::Chromium), "214 bookmarks and 3,912 pages of history brought over".into(), false), (b("Firefox", wayfarer::bring::Kind::Firefox), String::new(), false)];
+            g.app.open(SETTINGS, None, false);
         }
         "history" => {
             g.app.open(HISTORY, None, false);

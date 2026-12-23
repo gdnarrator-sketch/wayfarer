@@ -10,6 +10,9 @@ pub const HISTORY: &str = "wayfarer:history";
 pub struct Fave {
     pub url: String,
     pub name: String,
+    /// Kept in the sidebar only, not on the start page. These come after all others.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub more: bool,
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Day {
@@ -94,6 +97,11 @@ pub struct Data {
     pub no_crash: bool,
     /// Microsoft's check of dangerous sites and files
     pub smart: bool,
+    /// Block adverts, except on the sites in `ads_ok`
+    pub ads: bool,
+    pub ads_ok: Vec<String>,
+    /// Get new versions of Wayfarer by itself
+    pub update: bool,
     // these are drastic, so they are off until chosen
     pub wipe: bool,
     pub no_js: bool,
@@ -104,7 +112,7 @@ pub struct Data {
 }
 impl Default for Data {
     fn default() -> Self {
-        let f = |u: &str, n: &str| Fave { url: u.into(), name: n.into() };
+        let f = Fave::new;
         Data {
             faves: vec![f("https://www.wikipedia.org/", "Wikipedia"), f("https://www.youtube.com/", "YouTube"), f("https://github.com/", "GitHub"), f("https://www.reddit.com/", "Reddit")],
             days: BTreeMap::new(),
@@ -126,6 +134,9 @@ impl Default for Data {
             no_notify: true,
             no_crash: true,
             smart: true,
+            ads: true,
+            ads_ok: vec![],
+            update: true,
             wipe: false,
             no_js: false,
             lite: false,
@@ -170,6 +181,10 @@ impl Data {
             d.sites.push(page.into())
         }
     }
+    /// How many bookmarks the start page shows.
+    pub fn front(&self) -> usize {
+        self.faves.iter().take_while(|f| !f.more).count()
+    }
     pub fn starred(&self, url: &str) -> bool {
         self.faves.iter().any(|f| f.url == url)
     }
@@ -177,8 +192,8 @@ impl Data {
         if let Some(i) = self.faves.iter().position(|f| f.url == url) {
             self.faves.remove(i);
         } else if url.starts_with("http") {
-            let n = if title.trim().is_empty() { host(url) } else { title.trim().chars().take(60).collect() };
-            self.faves.push(Fave { url: url.into(), name: n })
+            let at = self.front();
+            self.faves.insert(at, Fave::new(url, title))
         }
     }
 }

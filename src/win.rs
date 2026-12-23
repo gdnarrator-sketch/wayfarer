@@ -7,7 +7,7 @@ use crate::view::*;
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
-use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering::Relaxed};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use webview2_com::Microsoft::Web::WebView2::Win32::*;
@@ -45,7 +45,7 @@ enum Ev {
     Fail(u32, String),
     Nav(u32),
     Icon(u32, Vec<u8>),
-    Blocked(u32, &'static str),
+    Blocked(u32, String),
     Audio(u32),
     Zoom(u32, f32),
     Focus(u32),
@@ -112,15 +112,24 @@ thread_local! {
     static QUIT: Cell<bool> = const { Cell::new(false) };
     static TASKBAR: RefCell<Option<ITaskbarList3>> = const { RefCell::new(None) };
 }
+/// Whether new versions of Wayfarer are wanted
+static RENEW: AtomicBool = AtomicBool::new(true);
+/// What the look for a new version found, for every window
+static FRESH: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
 static LEVEL: AtomicU8 = AtomicU8::new(2);
 static GPC: AtomicU8 = AtomicU8::new(1);
 /// Switches that pages' answers depend on: https first, clean links, no notification requests
 static BITS: AtomicU8 = AtomicU8::new(7);
 fn bits(d: &Data) {
     LEVEL.store(d.level, Relaxed);
+    crate::ads::ON.store(d.ads, Relaxed);
+    crate::ads::allow(&d.ads_ok);
+    RENEW.store(d.update, Relaxed);
     GPC.store(d.gpc as u8, Relaxed);
     BITS.store(d.https as u8 | (d.strip as u8) << 1 | (d.no_notify as u8) << 2, Relaxed)
 }
+/// What helpers read from other browsers, for the window that asked
+static HAULS: std::sync::Mutex<Vec<(isize, usize, std::result::Result<crate::bring::Haul, String>)>> = std::sync::Mutex::new(vec![]);
 thread_local! {
     /// Sites you chose to visit without encryption, until Wayfarer closes
     static PLAIN: RefCell<std::collections::HashSet<String>> = Default::default();
@@ -461,17 +470,17 @@ unsafe fn wire(hwnd: isize, id: u32, private: bool, ctl: &ICoreWebView2Controlle
                 let _ = q.Headers()?.SetHeader(w!("Sec-GPC"), w!("1"));
             }
             let level = LEVEL.load(Relaxed);
-            let Some((who, strict)) = tracker(&text(|p| q.Uri(p))) else { return Ok(()) };
-            if level == 0 || strict && level < 2 {
+            let u = text(|p| q.Uri(p));
+            // a website is a website like any other when you go there yourself
+            if c == COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT && *going.borrow() == u {
                 return Ok(());
             }
-            // a tracker's own website is a website like any other when you go there yourself
-            if c == COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT && *going.borrow() == text(|p| q.Uri(p)) {
-                return Ok(());
-            }
-            if tracker(&text(|p| web2.Source(p))).is_some_and(|t| t.0 == who) {
-                return Ok(());
-            }
+            let page = text(|p| web2.Source(p));
+            let who = match tracker(&u) {
+                Some((who, strict)) if level > 0 && (!strict || level > 1) && tracker(&page).is_none_or(|t| t.0 != who) => who.to_string(),
+                _ if crate::ads::advert(&u, &page, kind(c)) => crate::ads::owner(&u),
+                _ => return Ok(()),
+            };
             let r = env.CreateWebResourceResponse(None::<&IStream>, 403, w!("Blocked"), w!("Access-Control-Allow-Origin: *"))?;
             a.SetResponse(&r)?;
             say(hwnd, Ev::Blocked(id, who));
@@ -491,6 +500,31 @@ unsafe fn wire(hwnd: isize, id: u32, private: bool, ctl: &ICoreWebView2Controlle
         filter(&format!("*://*.{d}/*"), COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL);
     }
     filter("*", COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT);
+    ad_filters(&web, crate::ads::ON.load(Relaxed));
+    // the gaps that adverts leave close as soon as the page has a body, and again once everything is there
+    web.add_ContentLoading(&ContentLoadingEventHandler::create(Box::new(|w, _| {
+        if let Some(w) = w {
+            let css = crate::ads::hide(&text(|p| w.Source(p)));
+            if !css.is_empty() {
+                let _ = w.ExecuteScript(&HSTRING::from(crate::ads::dress(&css)), None);
+            }
+        }
+        Ok(())
+    })), &mut t)?;
+    if let Ok(w) = web.cast::<ICoreWebView2_2>() {
+        w.add_DOMContentLoaded(&DOMContentLoadedEventHandler::create(Box::new(|w, _| {
+            if let Some(w) = w {
+                tidy_page(&w)
+            }
+            Ok(())
+        })), &mut t)?;
+    }
+    web.add_NavigationCompleted(&NavigationCompletedEventHandler::create(Box::new(|w, _| {
+        if let Some(w) = w {
+            tidy_page(&w)
+        }
+        Ok(())
+    })), &mut t)?;
     if let Ok(w) = web.cast::<ICoreWebView2_4>() {
         w.add_DownloadStarting(&DownloadStartingEventHandler::create(Box::new(move |_, a| {
             if let Some(a) = a {
@@ -520,6 +554,149 @@ unsafe fn wire(hwnd: isize, id: u32, private: bool, ctl: &ICoreWebView2Controlle
     let _ = private;
     Ok(web)
 }
+/// Hides what is named like an advert on this very page.
+fn tidy_page(w: &ICoreWebView2) {
+    let page = text(|p| unsafe { w.Source(p) });
+    if !crate::ads::ON.load(Relaxed) || !crate::ads::ready() || !page.starts_with("http") {
+        return;
+    }
+    let w2 = w.clone();
+    let _ = unsafe {
+        w.ExecuteScript(&HSTRING::from(crate::ads::NAMES), &ExecuteScriptCompletedHandler::create(Box::new(move |_, names| {
+            let css = crate::ads::hide_named(&page, &names);
+            if !css.is_empty() && text(|p| w2.Source(p)) == page {
+                let _ = w2.ExecuteScript(&HSTRING::from(crate::ads::dress(&css)), None);
+            }
+            Ok(())
+        })))
+    };
+}
+/// The parts of a page that adverts come as. Styles and fonts are never asked about.
+const AD_KINDS: [COREWEBVIEW2_WEB_RESOURCE_CONTEXT; 7] = [
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_SCRIPT,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_IMAGE,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MEDIA,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_XML_HTTP_REQUEST,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FETCH,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_WEBSOCKET,
+];
+fn kind(c: COREWEBVIEW2_WEB_RESOURCE_CONTEXT) -> &'static str {
+    match c {
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_SCRIPT => "script",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_IMAGE => "image",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MEDIA => "media",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_XML_HTTP_REQUEST | COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FETCH => "xmlhttprequest",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING => "ping",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_WEBSOCKET => "websocket",
+        // the page itself is let through before this is asked
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => "subdocument",
+        _ => "other",
+    }
+}
+/// Whether the engine tells us about every script and picture. Without ad blocking it has no need to.
+fn ad_filters(web: &ICoreWebView2, on: bool) {
+    let all = w!("*");
+    let wide = web.cast::<ICoreWebView2_22>().ok();
+    for c in AD_KINDS {
+        unsafe {
+            let _ = match (&wide, on) {
+                (Some(w), true) => w.AddWebResourceRequestedFilterWithRequestSourceKinds(all, c, COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL),
+                (Some(w), false) => w.RemoveWebResourceRequestedFilterWithRequestSourceKinds(all, c, COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL),
+                (None, true) => web.AddWebResourceRequestedFilter(all, c),
+                (None, false) => web.RemoveWebResourceRequestedFilter(all, c),
+            };
+        }
+    }
+}
+/// Fetches a public file over HTTPS, with nothing sent along. Redirects are followed, never down to plain HTTP.
+fn fetch(url: &str, max: usize) -> Option<Vec<u8>> {
+    use windows::Win32::Networking::WinHttp::*;
+    struct Net(*mut std::ffi::c_void);
+    impl Drop for Net {
+        fn drop(&mut self) {
+            if !self.0.is_null() {
+                unsafe {
+                    let _ = WinHttpCloseHandle(self.0);
+                }
+            }
+        }
+    }
+    let (host, path) = url.strip_prefix("https://")?.split_once('/')?;
+    unsafe {
+        let s = Net(WinHttpOpen(&HSTRING::from(concat!("Wayfarer/", env!("CARGO_PKG_VERSION"))), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, None, None, 0));
+        if s.0.is_null() {
+            return None;
+        }
+        let _ = WinHttpSetTimeouts(s.0, 10_000, 10_000, 15_000, 30_000);
+        let c = Net(WinHttpConnect(s.0, &HSTRING::from(host), 443, 0));
+        let q = Net(WinHttpOpenRequest(c.0, w!("GET"), &HSTRING::from(format!("/{path}")), None, None, std::ptr::null(), WINHTTP_FLAG_SECURE));
+        if q.0.is_null() {
+            return None;
+        }
+        WinHttpSendRequest(q.0, None, None, 0, 0, 0).ok()?;
+        WinHttpReceiveResponse(q.0, std::ptr::null_mut()).ok()?;
+        let (mut st, mut n) = (0u32, 4u32);
+        let _ = WinHttpQueryHeaders(q.0, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, None, Some(&mut st as *mut _ as *mut _), &mut n, std::ptr::null_mut());
+        if st != 200 {
+            return None;
+        }
+        let (mut out, mut b) = (vec![], vec![0u8; 64 << 10]);
+        loop {
+            let mut got = 0;
+            WinHttpReadData(q.0, b.as_mut_ptr() as *mut _, b.len() as u32, &mut got).ok()?;
+            if got == 0 {
+                return Some(out);
+            }
+            out.extend_from_slice(&b[..got as usize]);
+            if out.len() > max {
+                return None;
+            }
+        }
+    }
+}
+/// Looks after the list of adverts and after Wayfarer's own version, aside from everything else.
+fn caretaker() {
+    std::thread::spawn(|| {
+        if let Ok(me) = std::env::current_exe() {
+            let _ = std::fs::remove_file(me.with_file_name("wayfarer.old.exe"));
+        }
+        let mut done = String::new();
+        let mut first = true;
+        loop {
+            if crate::ads::ON.load(Relaxed) {
+                crate::ads::keep(&dir(), |u| fetch(u, 20 << 20));
+            }
+            if std::mem::take(&mut first) {
+                // pages first
+                std::thread::sleep(Duration::from_secs(20))
+            }
+            if RENEW.load(Relaxed) {
+                if let Some(r) = fetch(&crate::update::address(), 8 << 20).and_then(|b| crate::update::parse(&String::from_utf8_lossy(&b))).filter(|r| crate::update::newer(&r.version, crate::update::VERSION) && r.version != done) {
+                    let ok = fetch(&r.url, 100 << 20).and_then(|z| crate::update::unpack(&z, &r.sha256)).and_then(|e| Some(crate::update::swap(&std::env::current_exe().ok()?, &e)));
+                    let say = match ok {
+                        Some(true) => {
+                            done = r.version.clone();
+                            format!("Version {} is ready and starts the next time you open Wayfarer", r.version)
+                        }
+                        Some(false) => format!("Version {} is out, but this folder can’t be changed. Get it from GitHub", r.version),
+                        None => String::new(), // the next round tries again
+                    };
+                    if !say.is_empty() {
+                        *FRESH.lock().unwrap() = Some(say);
+                        for h in ALL.lock().unwrap().iter() {
+                            let _ = unsafe { PostMessageW(Some(HWND(*h as *mut _)), NEWS, WPARAM(0), LPARAM(0)) };
+                        }
+                    }
+                }
+            }
+            // a list that couldn't be had yet is asked for again sooner
+            std::thread::sleep(Duration::from_secs(if crate::ads::ready() || !crate::ads::ON.load(Relaxed) { 6 * 3600 } else { 60 }))
+        }
+    });
+}
+/// Every window, for threads that have something to tell
+static ALL: std::sync::Mutex<Vec<isize>> = std::sync::Mutex::new(vec![]);
 fn drain(s: &IStream) -> Vec<u8> {
     let (mut out, mut b) = (vec![], [0u8; 8192]);
     unsafe {
@@ -919,12 +1096,28 @@ impl Win {
                     if let Some(w) = self.any_web() {
                         self.profile(&w)
                     }
+                    let on = crate::ads::ON.load(Relaxed);
                     for w in self.views.values().filter_map(|v| v.web.as_ref()) {
-                        self.manners(w)
+                        self.manners(w);
+                        ad_filters(w, false);
+                        if on {
+                            ad_filters(w, true)
+                        }
                     }
                     self.frame_color()
                 }
                 Act::Engine => open_with_windows("https://developer.microsoft.com/microsoft-edge/webview2/consumer/"),
+                Act::Bring(i) => {
+                    if let Some(f) = self.app.found.get_mut(i) {
+                        (f.1, f.2) = ("Reading…".into(), true);
+                        let (s, h) = (f.0.clone(), self.raw());
+                        std::thread::spawn(move || {
+                            let r = crate::bring::read(&s);
+                            HAULS.lock().unwrap().push((h, i, r));
+                            let _ = PostMessageW(Some(HWND(h as *mut _)), NEWS, WPARAM(0), LPARAM(0));
+                        });
+                    }
+                }
                 Act::ExtAdd => {
                     let h = self.raw();
                     // the dialog runs its own loop, so it has to come after this turn
@@ -1209,7 +1402,7 @@ impl Win {
                     s.icons.borrow_mut().insert(h, Some(p));
                 }
             }
-            Ev::Blocked(id, who) => self.app.on_blocked(id, who),
+            Ev::Blocked(id, who) => self.app.on_blocked(id, &who),
             Ev::Audio(id) => {
                 if let (Some(w), Some(t)) = (self.web(id).and_then(|w| w.cast::<ICoreWebView2_8>().ok()), self.app.tab(id)) {
                     t.audio = flag(|p| unsafe { w.IsDocumentPlayingAudio(p) })
@@ -1583,6 +1776,9 @@ fn new_window(store: &Rc<Store>, urls: &[String], private: bool) -> windows::cor
             app.shell_lite = lite
         }
         app.is_default = is_default();
+        if let (Some(l), Some(r)) = (std::env::var_os("LOCALAPPDATA"), std::env::var_os("APPDATA")) {
+            app.found = crate::bring::find(l.as_ref(), r.as_ref()).into_iter().map(|s| (s, String::new(), false)).collect()
+        }
         let mut on = BOOL(1);
         let _ = SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, Some(&mut on as *mut _ as *mut _), SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0));
         app.calm = !on.as_bool();
@@ -2074,6 +2270,7 @@ pub fn main(args: Vec<String>) {
             log(&format!("window: {e}"));
             return;
         }
+        caretaker();
         run(&s);
         let wipe = s.data.borrow().wipe;
         if wipe {
@@ -2124,6 +2321,36 @@ unsafe fn run(s: &Rc<Store>) {
                 }
             }
             w.borrow_mut().news(e);
+        }
+        *ALL.lock().unwrap() = wins();
+        if let Some(t) = FRESH.lock().unwrap().take() {
+            for h in wins() {
+                if let Some(w) = win(HWND(h as *mut _)) {
+                    let mut w = w.borrow_mut();
+                    w.app.toast = Some((t.clone(), 6.));
+                    w.app.fresh = t.clone();
+                    w.dirty = true
+                }
+            }
+        }
+        for (h, i, r) in std::mem::take(&mut *HAULS.lock().unwrap()) {
+            // the bookmarks belong to every window, so they are kept even if this one is gone
+            let said = match r {
+                Ok(x) => {
+                    let (a, b) = crate::bring::merge(x, &mut s.data.borrow_mut(), &mut s.hist.borrow_mut());
+                    s.dirty.set(true);
+                    s.dirty_hist.set(true);
+                    crate::bring::told(a, b)
+                }
+                Err(e) => e,
+            };
+            if let Some(w) = win(HWND(h as *mut _)) {
+                let mut w = w.borrow_mut();
+                if let Some(f) = w.app.found.get_mut(i) {
+                    (f.1, f.2) = (said, false)
+                }
+                w.dirty = true
+            }
         }
         for (u, p) in LATER.with(|l| std::mem::take(&mut *l.borrow_mut())) {
             let u = if u.is_empty() { vec![] } else { vec![start_address(&u)] };

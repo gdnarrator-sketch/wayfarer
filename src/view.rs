@@ -131,6 +131,8 @@ pub enum Act {
     ExtAdd,
     ExtDrop(String),
     ExtOn(String, bool),
+    /// Bring things over from another browser
+    Bring(usize),
     /// Where the page engine can be had
     Engine,
 }
@@ -266,6 +268,8 @@ pub struct App {
     /// The clipboard's text
     pub paste: Rc<dyn Fn() -> Option<String>>,
     pub engine: String,
+    /// What came of the last look for a new version
+    pub fresh: String,
     pub is_default: bool,
     pub cursor: Cursor,
     pub closed: Vec<(usize, String, String)>,
@@ -291,6 +295,8 @@ pub struct App {
     /// Simple Shell found this computer slow
     pub shell_lite: bool,
     pub exts: Vec<Ext>,
+    /// Other browsers here, how bringing their things over went, and whether that is under way
+    pub found: Vec<(crate::bring::Source, String, bool)>,
 }
 fn ease(t: f32) -> f32 {
     1. - (1. - t.clamp(0., 1.)).powi(3)
@@ -360,6 +366,7 @@ impl App {
             calm: false,
             paste: Rc::new(|| None),
             engine: String::new(),
+            fresh: String::new(),
             is_default: false,
             cursor: Cursor::Arrow,
             closed: vec![],
@@ -383,6 +390,7 @@ impl App {
             shell: None,
             shell_lite: false,
             exts: vec![],
+            found: vec![],
         }
     }
     // ------------------------------------------------------------ tabs
@@ -756,13 +764,14 @@ impl App {
             "Win11" | "Default" => Skin { field: 6., tab: 6., ..Skin::new(Style::Sequoia) },
             "Win10" | "Win7" | "Plasma" => Skin { field: 3., tab: 3., ..Skin::new(Style::Sequoia) },
             "Gnome" => Skin { field: 9., tab: 9., ..Skin::new(Style::Sequoia) },
+            "Cinnamon" | "Mate" => Skin { field: 5., tab: 5., ..Skin::new(Style::Sequoia) },
             _ => Skin::new(Style::GoldenGate),
         }
     }
     fn left(&self) -> bool {
         let d = self.s.data.borrow();
         match (&self.shell, d.style) {
-            (Some(l), Style::Match) => !matches!(l.as_str(), "Win11" | "Win10" | "Win7" | "Plasma" | "Gnome" | "Default"),
+            (Some(l), Style::Match) => !matches!(l.as_str(), "Win11" | "Win10" | "Win7" | "Plasma" | "Gnome" | "Cinnamon" | "Mate" | "Default"),
             _ => d.buttons == Buttons::Left,
         }
     }
@@ -1398,7 +1407,8 @@ impl App {
         let step = cw / cols as f32;
         let (faves, weekly, level) = {
             let mut d = self.s.data.borrow_mut();
-            (d.faves.clone(), d.week(), d.level)
+            let n = d.front();
+            (d.faves[..n].to_vec(), d.week(), d.level)
         };
         let often = if self.private { vec![] } else { self.s.hist.borrow().often(cols, &faves) };
         let rows = faves.len().div_ceil(cols).max(1);
@@ -1507,12 +1517,12 @@ impl App {
         u.c.rr_grad(b, 12., rgb(0x62bdff), rgb(0x0a6bf0), false);
         u.c.sym_w("shield", b.cx(), b.cy(), 23., Col::WHITE, 1.9);
         u.c.text(r(q.x + 76., q.y + 17., cw - 120., 20.), "Privacy Report", F(14., SEMI), th.text, Al::L);
-        let s = if level == 0 {
+        let s = if level == 0 && weekly.total == 0 {
             "Tracker prevention is set to Light, so known trackers aren’t counted.".into()
         } else if weekly.total > 0 {
-            format!("{} from {} stopped in the last seven days.", plural(weekly.total as usize, "request"), plural(weekly.list.len(), "tracker"))
+            format!("{} from {} stopped in the last seven days.", plural(weekly.total as usize, "request"), plural(weekly.list.len(), "company").replace("companys", "companies"))
         } else {
-            "Known trackers are stopped as you browse. What’s been stopped shows up here.".into()
+            "Ads and trackers are stopped as you browse. What’s been stopped shows up here.".into()
         };
         u.c.text(r(q.x + 76., q.y + 39., cw - 120., 20.), &s, F(13., REG), th.text.a(0.78), Al::L);
         u.c.sym("chevron-right", q.right() - 26., q.cy(), 17., th.text.a(0.45));
@@ -1569,7 +1579,7 @@ impl App {
         u.c.rect(p, th.page);
         let w = (p.w - 56.).min(660.);
         let x = p.cx() - w / 2.;
-        let tall = 1438. + 336. - 0. + 142. + 56. + 56. * self.exts.len() as f32;
+        let tall = 1438. + 336. - 0. + 142. + 56. + 112. + 56. * self.exts.len() as f32 + if self.found.is_empty() { 0. } else { 60. + 56. * self.found.len() as f32 };
         let id = hid("settings", 0);
         let mut y = p.y + 34. - u.scroll(id, p, tall);
         u.c.text(r(x, y, w, 40.), "Settings", F(28., BOLD), th.text, Al::L);
@@ -1610,6 +1620,19 @@ impl App {
             self.acts.push(Act::Default)
         }
         y = g + 168. + 30.;
+        // --- other browsers
+        if !self.found.is_empty() {
+            let g = self.group(u, x, y, w, "From Your Other Browsers", &vec![56.; self.found.len()]);
+            for (i, (s, said, busy)) in self.found.clone().into_iter().enumerate() {
+                let yy = g + 56. * i as f32;
+                let b = if said.is_empty() { format!("Bookmarks and history. Passwords stay locked in {}", s.name) } else { said };
+                lab(u, yy, 56., s.name, &b, 130.);
+                if !busy && u.button(hid("bring", i), r(rx - 118., yy + 12., 118., 32.), "Bring Over", false) {
+                    self.acts.push(Act::Bring(i))
+                }
+            }
+            y = g + 56. * self.found.len() as f32 + 30.;
+        }
         // --- appearance
         let g = self.group(u, x, y, w, "Appearance", &[128., 56., 56.]);
         u.c.text(r(x + 18., g + 10., w - 36., 20.), "Style", F(13.5, MED), th.text, Al::L);
@@ -1653,7 +1676,8 @@ impl App {
         y = g + 112. + 30.;
         // --- privacy
         type Bit = (&'static str, &'static str, bool, fn(&mut Data));
-        let bits: [Bit; 9] = [
+        let bits: [Bit; 10] = [
+            ("Block ads", "Adverts never load. You can allow them for a site under the shield", d.ads, |d| d.ads = !d.ads),
             ("Always try the encrypted page first", "And ask before opening one without encryption", d.https, |d| d.https = !d.https),
             ("Clean links", "Removes the tails like utm_source and fbclid that follow you from site to site", d.strip, |d| d.strip = !d.strip),
             ("Ask websites not to sell or share your data", "Sends the Global Privacy Control signal", d.gpc, |d| d.gpc = !d.gpc),
@@ -1664,7 +1688,7 @@ impl App {
             ("Remember history", "Kept only on this computer; also used for suggestions", d.keep_history, |d| d.keep_history = !d.keep_history),
             ("Offer to save passwords", "Kept by the page engine, locked to your Windows account", d.passwords, |d| d.passwords = !d.passwords),
         ];
-        let g = self.group(u, x, y, w, "Privacy", &[84., 56., 56., 56., 56., 56., 56., 56., 56., 56., 56., 56.]);
+        let g = self.group(u, x, y, w, "Privacy", &[84., 56., 56., 56., 56., 56., 56., 56., 56., 56., 56., 56., 56.]);
         lab(u, g + 4., 44., "Tracker prevention", "", 290.);
         if let Some(i) = u.seg(hid("level", 1), r(rx - 270., g + 12., 270., 32.), &["Light", "Moderate", "Strict"], d.level.min(2) as usize) {
             set.push(Box::new(move |d| d.level = i as u8));
@@ -1684,13 +1708,13 @@ impl App {
         };
         rows(self, u, g + 84., &bits, 0);
         for (i, (a, b, ask)) in [("History", "Every page in the list, and the suggestions made from it", Ask::History), ("Website data", "Cookies, sign-ins and stored files of every site", Ask::Data)].into_iter().enumerate() {
-            let yy = g + 84. + 56. * (9 + i) as f32;
+            let yy = g + 84. + 56. * (10 + i) as f32;
             lab(u, yy, 56., a, b, 110.);
             if u.button(hid("clear", i), r(rx - 88., yy + 12., 88., 32.), "Clear…", false) {
                 self.show(Pop::Ask(ask))
             }
         }
-        y = g + 84. + 56. * 11. + 30.;
+        y = g + 84. + 56. * 12. + 30.;
         // --- drastic ones, never on by themselves
         let g = self.group(u, x, y, w, "Drastic Measures", &[56., 56.]);
         rows(self, u, g, &[
@@ -1728,7 +1752,11 @@ impl App {
         }
         y = g + 112. + 30.;
         // --- about
-        let g = self.group(u, x, y, w, "About", &[92.]);
+        let g = self.group(u, x, y, w, "About", &[92., 56.]);
+        lab(u, g + 92., 56., "Keep Wayfarer up to date", if self.fresh.is_empty() { "New versions come from GitHub and start the next time you open it" } else { &self.fresh }, 60.);
+        if u.toggle(hid("set", 7), rx - 20., g + 120., d.update) {
+            set.push(Box::new(|d| d.update = !d.update))
+        }
         let ic = r(x + 18., g + 16., 60., 60.);
         thread_local! { static ICON: RefCell<Option<(u32, Arc<Pixmap>)>> = const { RefCell::new(None) }; }
         let px = (60. * u.c.s) as u32;
@@ -1980,7 +2008,7 @@ impl App {
     fn report_h(&self) -> f32 {
         let (web, n) = self.now().map_or((false, 0), |t| (t.web(), t.hit.len()));
         let m = self.report_rows();
-        308. + if !web { 0. } else if n > 0 { 40. + 32. * n.min(5) as f32 } else { 34. } + if m > 0 { 40. + 32. * m as f32 } else { 0. }
+        308. + if web && self.s.data.borrow().ads { 50. } else { 0. } + if !web { 0. } else if n > 0 { 40. + 32. * n.min(5) as f32 } else { 34. } + if m > 0 { 40. + 32. * m as f32 } else { 0. }
     }
     /// The part of the window a popover and its shadow take up.
     pub fn over_rect(&self) -> Option<R> {
@@ -2307,7 +2335,7 @@ impl App {
         u.c.rr_grad(b, 14., rgb(0x62bdff), rgb(0x0a6bf0), false);
         u.c.sym_w("shield", b.cx(), b.cy(), 28., Col::WHITE, 1.7);
         y += 84.;
-        u.c.text(r(q.x, y, q.w, 24.), "Tracker Prevention", F(16., SEMI), th.text, Al::C);
+        u.c.text(r(q.x, y, q.w, 24.), "Ads and Trackers", F(16., SEMI), th.text, Al::C);
         y += 34.;
         if let Some(i) = u.seg(hid("level", 0), r(q.x + 22., y, q.w - 44., 32.), &["Light", "Moderate", "Strict"], level) {
             self.s.data.borrow_mut().level = i as u8;
@@ -2326,6 +2354,21 @@ impl App {
             u.c.text(r(c.x + 16., c.y + 45., c.w - 24., 16.), s, F(12., REG), th.dim, Al::L);
         }
         y += 90.;
+        let here_host = self.now().filter(|t| t.web()).map(|t| host(&t.url));
+        if let Some(h) = here_host.filter(|_| self.s.data.borrow().ads) {
+            let on = !self.s.data.borrow().ads_ok.contains(&h);
+            u.c.text(r(x + 2., y - 6., w - 60., 20.), &fit(&format!("Block ads on {h}"), F(13., SEMI), w - 60., true), F(13., SEMI), th.text, Al::L);
+            u.c.text(r(x + 2., y + 13., w - 60., 18.), "Turn off for sites you want to support", F(12., REG), th.dim, Al::L);
+            if u.toggle(hid("adsite", 0), x + w - 2., y + 12., on) {
+                let mut d = self.s.data.borrow_mut();
+                if on { d.ads_ok.push(h) } else { d.ads_ok.retain(|x| *x != h) }
+                drop(d);
+                self.touch();
+                self.acts.push(Act::Level);
+                self.acts.push(Act::Reload(self.cur))
+            }
+            y += 50.
+        }
         let rows = |u: &mut Ui, y: &mut f32, title: &str, l: &[(String, u32)]| {
             u.c.text(r(x + 2., *y, w, 22.), title, F(13., SEMI), th.text, Al::L);
             *y += 30.;
@@ -2341,7 +2384,7 @@ impl App {
         };
         match self.now().filter(|t| t.web()).map(|t| host(&t.url)) {
             Some(h) if here.is_empty() => {
-                u.c.text(r(x + 2., y, w, 22.), &format!("No known trackers on {h}."), F(12.5, REG), th.dim, Al::L);
+                u.c.text(r(x + 2., y, w, 22.), &format!("Nothing to stop on {h}."), F(12.5, REG), th.dim, Al::L);
                 y += 34.
             }
             Some(h) => rows(u, &mut y, &format!("On {h}"), &here[..here.len().min(5)]),
