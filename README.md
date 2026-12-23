@@ -45,7 +45,7 @@ There is nothing to install. Pages are drawn by [WebView2](https://developer.mic
 
 On from the start, each with a switch in **Settings**:
 
-- Known trackers are stopped before their request leaves, and counted in the report
+- Ads and known trackers are stopped before their request leaves, and counted in the report
 - The encrypted version of a page is tried first
 - Links lose the tails that follow you around, such as `utm_source` and `fbclid`
 - Websites are asked not to sell or share your data (Global Privacy Control)
@@ -55,9 +55,9 @@ On from the start, each with a switch in **Settings**:
 
 Off until you choose them, because they're drastic: **Forget everything when closing** and **Block all JavaScript**.
 
-Wayfarer has no account, no ads and no tracking of its own, and it never contacts its makers.
+Wayfarer has no account, no ads and no tracking of its own. It fetches two things by itself: the list of ads from easylist.to every four days, and new versions from GitHub. Both have a switch.
 
-**The part we don't control:** WebView2 is Microsoft's engine, based on Chromium. It checks addresses with SmartScreen (you can turn that off) and may send Microsoft diagnostic data according to your Windows settings. An edition of Wayfarer built on Firefox, without that dependency, is being made. It will be the one to pick if privacy comes first.
+**The part we don't control:** WebView2 is Microsoft's engine, based on Chromium. It checks addresses with SmartScreen (you can turn that off) and may send Microsoft diagnostic data according to your Windows settings. The Firefox edition, now being tested in the experimental builds, does without that dependency. It is the one to pick if privacy comes first.
 
 ## Shortcuts
 
