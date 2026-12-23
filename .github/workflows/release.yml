@@ -1,4 +1,5 @@
-# Builds, tests and publishes a release. Raise the version in Cargo.toml, then press Run workflow.
+# Builds, tests and publishes a release. Raise the version in Cargo.toml and firefox/build.py, then press Run workflow.
+# A version such as 1.1.0-beta.1 becomes a pre-release, which only test builds are offered.
 name: Release
 on:
   workflow_dispatch:
@@ -10,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cargo test --release
-      - run: cargo build --release --bin wayfarer
+      - run: cargo build --release --bin wayfarer --bin freshen
       - shell: pwsh
         run: |
           New-Item -ItemType Directory Wayfarer | Out-Null
@@ -19,10 +20,81 @@ jobs:
           Copy-Item assets/*.txt Wayfarer/licences
           (Get-Content Wayfarer/THIRD-PARTY.md) -replace 'assets/', 'licences/' | Set-Content Wayfarer/THIRD-PARTY.md
           Compress-Archive Wayfarer wayfarer-windows.zip
-      - shell: bash
-        env:
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: wayfarer-windows.zip }
+      - uses: actions/upload-artifact@v4
+        with: { name: freshen, path: target/release/freshen.exe }
+  firefox:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: freshen, path: freshen }
+      - name: Firefox ESR and Microsoft's C++ runtime, as conda-forge packs them
+        run: |
+          pip install pillow
+          get() {
+            curl -sSfL -o "$1.conda" "https://conda.anaconda.org/conda-forge/win-64/$2"
+            echo "$3  $1.conda" | sha256sum -c
+            mkdir "$1" && unzip -q "$1.conda" -d "$1.in" && tar --zstd -xf "$1.in"/pkg-*.tar.zst -C "$1"
+          }
+          get fx firefox-153.9.0esr-he7359fe_0.conda 338be4449ced91b4cad7a35d06e426a5401210bb22a67ac823636f64e889ce1e
+          get rt vc14_runtime-14.44.35211-hb23f87c_46.conda b30991eb5d5142bb97f062f9d56b737f4b0d024b0623c5ae117ca985943ba0ef
+      - run: |
+          python3 firefox/build.py fx/Library/bin Wayfarer --os win --runtime rt --freshen freshen/freshen.exe
+          mkdir Wayfarer/licences && cp firefox/LICENSE.txt Wayfarer/licences/MPL-2.0.txt && cp assets/OFL.txt assets/LUCIDE.txt Wayfarer/licences
+          zip -qr9 wayfarer-firefox-windows.zip Wayfarer
+      - uses: actions/upload-artifact@v4
+        with: { name: firefox, path: wayfarer-firefox-windows.zip }
+  try:
+    needs: firefox
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - name: Open pages with ads in both editions and take pictures
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          function Shot($n) { $p = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$PWD/shots/$n.png") }
+          New-Item -ItemType Directory shots | Out-Null
+          Expand-Archive files/wayfarer-windows.zip one; Expand-Archive files/wayfarer-firefox-windows.zip two
+          $env:WAYFARER_TRACE = 1
+          foreach ($k in 1, 2) {
+            $p = Start-Process one/Wayfarer/wayfarer.exe "https://www.w3schools.com/html/html_intro.asp" -PassThru
+            Start-Sleep 35; Shot "chromium-$k"; Stop-Process $p -Force
+          }
+          Get-ChildItem "$env:LOCALAPPDATA/Wayfarer" | Select-Object Name, Length
+          Select-String "blocked|crash|page:" "$env:LOCALAPPDATA/Wayfarer/startup.log" | Select-Object -First 30
+          $p = Start-Process two/Wayfarer/Wayfarer.exe "https://www.w3schools.com/html/html_intro.asp" -PassThru
+          Start-Sleep 50; Shot "firefox-1"
+          Get-ChildItem "$env:APPDATA/Wayfarer" -Recurse -Filter "wayfarer-*" | Select-Object Name, Length
+          Get-Process wayfarer -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+          Start-Sleep 6; Get-Process wayfarer, freshen -ErrorAction SilentlyContinue | Stop-Process -Force
+          # the helper that puts a new version in: hand it this very version again
+          Copy-Item files/wayfarer-firefox-windows.zip two/Wayfarer/fresh.zip
+          Set-Content two/Wayfarer/omni.ja "damaged on purpose"
+          $sha = (Get-FileHash two/Wayfarer/fresh.zip -Algorithm SHA256).Hash.ToLower()
+          Start-Process two/Wayfarer/freshen.exe "0 $sha" -Wait
+          "UPDATED: omni.ja is $((Get-Item two/Wayfarer/omni.ja).Length) bytes, left over: $((Get-ChildItem two/Wayfarer -Filter '*.tmp').Name)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: shots }
+  publish:
+    needs: firefox
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
           sed -n "/^## $v\$/,/^## /p" CHANGELOG.md | sed '1d;/^## /d' > notes.md
-          gh release create "v$v" wayfarer-windows.zip --target "$GITHUB_SHA" --title "Wayfarer $v" --notes-file notes.md
+          case "$v" in *-*) more="--prerelease --latest=false"; t="Wayfarer $v (experimental)";; *) more=; t="Wayfarer $v";; esac
+          gh release create "v$v" files/wayfarer-windows.zip files/wayfarer-firefox-windows.zip $more --target "$GITHUB_SHA" --title "$t" --notes-file notes.md
