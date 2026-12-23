@@ -1,0 +1,5 @@
+/* Part of Wayfarer. MPL 2.0. The engine's own settings, without what Wayfarer took out or does itself. */
+#helpButton, #category-ai-features, #category-experimental, #category-more-from-mozilla, #category-about-firefox, #category-profiles, #settings-redesign-promo, #mainPrefPane > moz-promo, .main-content moz-promo,
+setting-group:is([groupid^="defaultBrowser"], [groupid^="account"], [groupid="sync"], [groupid="profiles"], [groupid="securityPrivacyStatus"], [groupid="securityPrivacyWarnings"], [groupid="etpStatus"], [groupid="nonTechnicalPrivacy2"], [groupid="dataCollection"], [groupid="firefoxSuggest"], [groupid="recommendations"], [groupid="support"], [groupid="updates"], [groupid="startupHome"], [groupid="relatedSettings"]) { display: none !important; }
+a[is="moz-support-link"], .learnMore { display: none !important; }
+:root { font-family: Inter, system-ui, sans-serif !important; }
