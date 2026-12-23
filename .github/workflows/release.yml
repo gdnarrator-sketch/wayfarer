@@ -33,7 +33,7 @@ jobs:
         with: { name: freshen, path: freshen }
       - name: Firefox ESR and Microsoft's C++ runtime, as conda-forge packs them
         run: |
-          pip install pillow
+          pip install pillow pefile
           get() {
             curl -sSfL -o "$1.conda" "https://conda.anaconda.org/conda-forge/win-64/$2"
             echo "$3  $1.conda" | sha256sum -c
